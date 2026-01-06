@@ -1,0 +1,404 @@
+
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
+local Window = Library.CreateLib("Smilley", "RJTheme3")
+local player = game.Players.LocalPlayer
+local character = player.Character
+local i = 0
+local s = Instance.new("Highlight")
+local character = player.Character
+
+local Tab = Window:NewTab("Main")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+Section:NewTextBox("Item Count", "Input Item Name", function(txt2)
+local z = 0
+for i , obj in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+	if obj.Name == txt2 then
+	print(z + 1)
+	z = z + 1
+	wait(0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001)
+	end
+end
+local inst = Instance.new("ScreenGui")
+inst.Parent = game.Players.LocalPlayer.PlayerGui
+inst.Name = "Adolf"
+local ins = Instance.new("Frame")
+ins.Size = UDim2.new(0.552294195, 0, 0.581001401, 0)
+ins.Position = UDim2.new(0.230000004, 0, 0.128568858, 0)
+ins.BackgroundTransparency = 1
+ins.Parent = inst
+local tex = Instance.new("TextLabel")
+tex.Parent = ins
+tex.Text = z .. " ".. txt2
+tex.Size = UDim2.new(1,1,1,1)
+tex.TextColor3 = Color3.fromRGB(255,255,255)
+tex.BackgroundTransparency = 1
+tex.TextScaled = true
+wait(3)
+inst:Destroy()
+end)
+
+Section:NewButton("Esp Enemies","Killing for 1 Second (Have BYpass)", function()
+while wait(0.02) do
+for i , obj in pairs(game.Workspace.Map.Enemies:GetDescendants()) do
+wait(0.01)
+if obj.Name == "Humanoid" then
+local mat = s:Clone()
+mat.FillTransparency = 1
+mat.OutlineColor = Color3.fromRGB(0,0,0)
+mat.Parent = obj.Parent
+end
+end
+end
+end)
+
+Section:NewButton("Kill Aura","Killing for 1 Second (Have BYpass)", function()
+while wait(0.5) do
+for i, d in pairs(game.Workspace.Map.Enemies:GetDescendants()) do
+    if d.ClassName == "Humanoid" then
+        local character = d.Parent
+        local player = game.Players:GetPlayerFromCharacter(character)
+        if player == nil then
+            d.Health = 0
+        end
+    end
+end
+end
+end)
+
+Section:NewButton("Kill Button","Killing for 1 Second (Have BYpass)", function()
+for i, d in pairs(game.Workspace:GetDescendants()) do
+    if d.ClassName == "Humanoid" then
+        local character = d.Parent
+        local player = game.Players:GetPlayerFromCharacter(character)
+        if player == nil then
+            d.Health = 0
+        end
+    end
+end
+end)
+
+Section:NewSlider("Speed Hack", "Adding Speed To Your Humanoid", 200, 0, function(s) -- 200 (Макс. значение) | 0 (Мин. значение)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+
+Section:NewToggle("GodMode", "Dont 100% Defense", function(state)
+    if state then
+        for _, part in pairs(character:GetChildren()) do
+		if part:IsA("Part") or part.Name == "Hitbox" then
+			part.CanTouch = false
+		end
+        end  
+
+    else
+        for _, part in pairs(character:GetChildren()) do
+    if part:IsA("Part") or part.Name == "Hitbox" then
+        part.CanTouch = true
+    end
+end    
+end
+end)
+
+
+Section:NewDropdown("Item Finder", "", {"RegularCapsule", "BetterCapsule", "Dense Code", "SoulDrop","CorruptedSoul","T1Rune","T2Rune","T3Rune","Overwrite Soul","Overwrite Essence","Burning Present","Flower"}, function(s)
+    if s == "RegularCapsule" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "RegularCapsule" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+    elseif s == "BetterCapsule" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "BetterCapsule" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "Dense Code" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Dense Code" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "SoulDrop" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "SoulDrop" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "CorruptedSoul" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "CorruptedSoul" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "T1Rune" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "T1Rune" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "T2Rune" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "T2Rune" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "T3Rune" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "T3Rune" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "Overwrite Essence" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Overwrite Essence" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "Overwrite Soul" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Overwrite Soul" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "Dense Code" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Dense Code" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+    elseif s == "Burning Present" then
+local player = game.Players.LocalPlayer
+for i , obj in pairs(game.Workspace.Map:GetChildren()) do
+if obj.Name == "Burning Present" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "Flower" then
+local player = game.Players.LocalPlayer
+for i , obj in pairs(game.Workspace.Map:GetDescendants()) do
+if obj.Name == "Thing" and obj.Parent.Name == "Flower" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+
+    elseif s == "Ice Fragment" then
+local player = game.Players.LocalPlayer
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Ice Fragment" then
+player.Character:PivotTo(obj.CFrame)
+end
+end
+    end
+end)
+
+
+Section:NewDropdown("Present Finder", "", {"Normall Present", "Coloured Present","Rare Present","Epic Present","FINAL PRESENT.","Exotic Present","Legendary Present"}, function(s)
+    if s == "Normall Present" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Normal Present" then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+    elseif s == "Coloured Present" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Coloured Present" then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+    elseif s == "Epic Present" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Epic Present" then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+
+    elseif s == "Rare Present" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Rare Present" then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+
+    elseif s == "Legendary Present" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Legendary Present" then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+
+    elseif s == "Exotic Present" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Exotic Present" then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+
+    elseif s == "FINAL PRESENT." then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "FINAL PRESENT." then
+player.Character.HumanoidRootPart.CFrame = obj.CFrame
+end
+end
+    end
+end)
+
+Section:NewButton("ShortCut (No CD)", "Shortcut", function()
+mouse = game.Players.LocalPlayer:GetMouse()
+tool = Instance.new("Tool")
+tool.RequiresHandle = false
+tool.Name = "ShortCut"
+tool.Activated:connect(function()
+local pos = mouse.Hit+Vector3.new(0,2.5,0)
+pos = CFrame.new(pos.X,pos.Y,pos.Z)
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = pos
+end)
+tool.Parent = game.Players.LocalPlayer.Backpack
+end)
+
+Section:NewButton("Fast Interact", "Shortcut", function()
+while wait(0.001) do
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "ProximityPrompt" then
+obj.HoldDuration = 0
+wait(0.00000000000000000000000000000000000000000000000000000000000000000000000000000001)
+end
+end
+end
+end)
+
+
+
+
+local Tab = Window:NewTab("Locations Teleport")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+Section:NewButton("Snowdin..","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(0.997055172920227, 692.9488525390625, -3176.63134765625))
+end)
+
+Section:NewButton("BMRoom","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("BMRoom").TPPart.CFrame + Vector3.new(0, 3, 0))
+end)
+
+Section:NewButton("AntiVoid","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("AntiVoid").Here.CFrame + Vector3.new(0, 3, 0))
+end)
+
+Section:NewButton("CorruptedMainframe","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("CorruptedMainframe").Here.CFrame + Vector3.new(0, 3, 0))
+end)
+
+Section:NewButton("DeepCode","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("DeepCode").Here.CFrame + Vector3.new(0, 3, 0))
+end)
+
+Section:NewButton("DoodleSphere","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("DoodleSphere").Here.CFrame + Vector3.new(0, 3, 0))
+end)
+
+
+
+Section:NewButton("LoadingZone","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("LoadingZone").TPPart.CFrame + Vector3.new(0, 3, 0))
+end)
+
+
+
+Section:NewButton("Mainframe","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("Mainframe").Here.CFrame + Vector3.new(0, 3, 0))
+end)
+
+
+Section:NewButton("SFRoom","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("SFRoom").Here.CFrame + Vector3.new(0, 3, 0))
+end)
+
+
+Section:NewButton("TrueBarrier","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("TrueBarrier").TPHere.CFrame + Vector3.new(0, 3, 0))
+end)
+
+Section:NewButton("Tundra","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(-4705.5908203125, 470.3764343261719, -9145.166015625))
+end)
+
+Section:NewButton("Tesco","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(3056.7158203125, 35334.44140625, -11534.0029296875))
+end)
+
+Section:NewButton("XTALE","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(1321.1259765625, 39.36908721923828, -1463.424560546875))
+end)
+
+local Tab = Window:NewTab("Other Teleport")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+Section:NewButton("GasterRoom","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(game.Workspace.Map:FindFirstChild("GasterRoom").TPPart.CFrame + Vector3.new(0, 3, 0))
+end)
+
+Section:NewButton("Shangalavania Area","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(-3824.217529296875, 2895.293701171875, 2938.01416015625))
+end)
+
+Section:NewButton("Boss Area","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(-2104.30029296875, 3.225191593170166, 141.392822265625))
+end)
+local Tab = Window:NewTab("VIP SERVER")
+
+
+
+local Section = Tab:NewSection("Can Have Bugs")
+
+
+Section:NewDropdown("Item Summon", "", {"Ice Core", "Forstbitten Souls", "Ice Fragment", "Burning Present"}, function(s)
+    if s == "Ice Core" then
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Ice Core" then
+obj.CFrame = player.Character.HumanoidRootPart.CFrame
+end
+end
+    elseif s == "Forstbitten Souls" then
+local player = game.Players.LocalPlayer
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Frostbitten Soul" then
+obj.CFrame = player.Character.HumanoidRootPart.CFrame
+end
+end
+
+    elseif s == "Ice Fragment" then
+local player = game.Players.LocalPlayer
+for i , obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Ice Fragment" then
+obj.CFrame = player.Character.HumanoidRootPart.CFrame
+end
+end
+    end
+end)
+
+
+
+
+
